@@ -16,48 +16,20 @@
 
 package com.permutive.common.types.gcp
 
-import java.net.ServerSocket
-
-import scala.concurrent.duration._
-
-import cats.effect.IO
-import cats.effect.Resource
 import cats.syntax.all._
 
-import com.comcast.ip4s.Port
 import munit.CatsEffectSuite
-import org.http4s.HttpRoutes
-import org.http4s.dsl.io._
-import org.http4s.ember.server.EmberServerBuilder
-import org.http4s.server.defaults.HttpPort
-import org.http4s.syntax.all._
 
 class ProjectIdSuite extends CatsEffectSuite {
 
-  val routes = HttpRoutes.of[IO] { case GET -> Root / "computeMetadata" / "v1" / "project" / "project-id" =>
-    Ok("test-project")
-  }
-
-  def nextPort(port: Int) = Resource
-    .fromAutoCloseable(IO(new ServerSocket(port)))
-    .attempt
-    .use(_.bimap(_ => port + 1, _.getLocalPort).pure[IO])
-
-  val fixture = ResourceFunFixture {
-    HttpPort
-      .tailRecM(nextPort)
-      .flatMap(Port.fromInt(_).get.pure[IO])
-      .toResource
-      .map(EmberServerBuilder.default[IO].withPort(_).withShutdownTimeout(1.milli).withHttpApp(routes.orNotFound))
-      .flatMap(_.build)
-      .evalTap(server => IO(System.setProperty("google.metadata", s"http://localhost:${server.address.getPort()}")))
-      .onFinalize(IO(System.clearProperty("google.metadata")).void)
-  }
-
-  fixture.test("ProjectId can be loaded from GCP") { _ =>
-    IO.blocking(ProjectId.unsafeFromGCP.value).map {
-      assertEquals(_, Right(ProjectId("test-project")))
-    }
+  test("ProjectId.fromString rejects trailing hyphens and wrong lengths") {
+    assert(ProjectId.fromString("my-project").isRight)
+    assert(ProjectId.fromString("abcdef").isRight)
+    assert(ProjectId.fromString("a" * 30).isRight)
+    assert(ProjectId.fromString("my-project-").isLeft)
+    assert(ProjectId.fromString("abcde").isLeft)
+    assert(ProjectId.fromString("a" * 31).isLeft)
+    assert(ProjectId.fromString("1project").isLeft)
   }
 
   test("ProjectId.random works on tests") {

@@ -16,15 +16,8 @@
 
 package com.permutive.common.types.gcp
 
-import java.net.URI
-import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse.BodyHandlers
-import java.time.Duration
-
 import cats.ApplicativeThrow
 import cats.Eq
-import cats.Eval
 import cats.Hash
 import cats.Order
 import cats.Show
@@ -44,36 +37,7 @@ final class ProjectId private[gcp] (val value: String) extends AnyVal {
 
 }
 
-object ProjectId extends ProjectIdMacros {
-
-  /** Tries to retrieve the current ProjectId from Google's metadata service.
-    *
-    * This method will only return a valid project ID if run inside a workload.
-    */
-  def unsafeFromGCP: Eval[Either[String, ProjectId]] = Eval.defer {
-    val uri = sys.props
-      .get("google.metadata")
-      .getOrElse("http://metadata.google.internal")
-
-    val request = HttpRequest
-      .newBuilder()
-      .GET()
-      .uri(URI.create(s"$uri/computeMetadata/v1/project/project-id"))
-      .header("Metadata-Flavor", "Google")
-      .timeout(Duration.ofSeconds(3))
-      .build()
-
-    val client = HttpClient.newHttpClient()
-
-    Eval.later {
-      Either
-        .catchNonFatal(client.send(request, BodyHandlers.ofString()))
-        .leftMap(t => uri + " " + Option(t.getMessage()).getOrElse(s"$t"))
-        .filterOrElse(_.statusCode() === 200, "Unable to retrieve project-id from GCP")
-        .map(_.body())
-        .flatMap(ProjectId.fromString)
-    }
-  }
+object ProjectId extends ProjectIdMacros with ProjectIdPlatform {
 
   def unapply(s: String): Option[ProjectId] = ProjectId.fromString(s).toOption
 
@@ -104,6 +68,7 @@ object ProjectId extends ProjectIdMacros {
 
     }
 
-  lazy val pattern = "^[a-z][a-z0-9-]{5,29}(?<!-)".r
+  // No lookbehind (`(?<!-)`) for the "no trailing hyphen" rule: Scala Native's regex engine doesn't support it
+  lazy val pattern = "^[a-z][a-z0-9-]{4,28}[a-z0-9]$".r
 
 }
