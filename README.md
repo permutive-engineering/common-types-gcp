@@ -38,7 +38,7 @@ The list of common types are:
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp" % "2.0.0"
+"com.permutive" %% "common-types-gcp" % "3.0.0"
 ```
 
 ## Usage
@@ -99,7 +99,7 @@ val projectId: ProjectId = ProjectId("test-project")
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-circe" % "2.0.0"
+"com.permutive" %% "common-types-gcp-circe" % "3.0.0"
 ```
 
 #### Usage
@@ -120,7 +120,7 @@ available types into scope.
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-doobie" % "2.0.0"
+"com.permutive" %% "common-types-gcp-doobie" % "3.0.0"
 ```
 
 #### Usage
@@ -140,7 +140,7 @@ It will bring `Meta` instances for the available types into scope.
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-http4s" % "2.0.0"
+"com.permutive" %% "common-types-gcp-http4s" % "3.0.0"
 ```
 
 #### Usage
@@ -161,7 +161,7 @@ instances for the available types into scope.
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-pureconfig" % "2.0.0"
+"com.permutive" %% "common-types-gcp-pureconfig" % "3.0.0"
 ```
 
 #### Usage
@@ -186,7 +186,7 @@ current `ProjectId` from Google's metadata service.
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-tapir" % "2.0.0"
+"com.permutive" %% "common-types-gcp-tapir" % "3.0.0"
 ```
 
 #### Usage
@@ -210,7 +210,7 @@ endpoint.get
   .in(path[ProjectId]("project_id").example(ProjectId.example))
 // res14: Endpoint[Unit, typelevel.LowPriorityTupleConcat0.<refinement>.this.type.Out, Unit, Unit, Any] = Endpoint(
 //   securityInput = Empty(
-//     codec = sttp.tapir.Codec$$anon$4@26113b01,
+//     codec = sttp.tapir.Codec$$anon$4@75140f72,
 //     info = Info(
 //       description = None,
 //       examples = List(),
@@ -222,7 +222,7 @@ endpoint.get
 //     left = Pair(
 //       left = Pair(
 //         left = Empty(
-//           codec = sttp.tapir.Codec$$anon$4@26113b01,
+//           codec = sttp.tapir.Codec$$anon$4@75140f72,
 //           info = Info(
 //             description = None,
 //             examples = List(),
@@ -232,7 +232,7 @@ endpoint.get
 //         ),
 //         right = FixedMethod(
 //           m = Method(method = "GET"),
-//           codec = sttp.tapir.Codec$$anon$4@30bbe753,
+//           codec = sttp.tapir.Codec$$anon$4@7161f0bd,
 //           info = Info(
 //             description = None,
 //             examples = List(),
@@ -240,12 +240,12 @@ endpoint.get
 //             attributes = AttributeMap(storage = Map())
 //           )
 //         ),
-//         combine = sttp.tapir.internal.package$$$Lambda$15146/0x00007f55e2a81f28@19fb41fe,
-//         split = sttp.tapir.internal.package$$$Lambda$15147/0x00007f55e2a824d0@13b0acf
+//         combine = sttp.tapir.internal.package$$$Lambda$15206/0x0000719b8aa36450@5bd91ebc,
+//         split = sttp.tapir.internal.package$$$Lambda$15207/0x0000719b8aa369f8@7ee5d2a8
 //       ),
 //       right = FixedPath(
 //         s = "projects",
-//         codec = sttp.tapir.Codec$$anon$4@6958b193,
+//         codec = sttp.tapir.Codec$$anon$4@a783021,
 //         info = Info(
 //           description = None,
 //           examples = List(),
@@ -253,7 +253,7 @@ endpoint.get
 //           attributes = AttributeMap(storage = Map())
 //         )
 //       ),
-//       combine = sttp.tapir.internal.package$$$Lambda$15148/0x00007f55e2a83010@6b64294,
+//       combine = sttp.tapir.internal.package$$$Lambda$15208/0x0000719b8aa37550@7462ddcb,
 // ...
 ```
 
@@ -264,7 +264,7 @@ endpoint.get
 Add the following dependency to your project:
 
 ```sbt
-"com.permutive" %% "common-types-gcp-scalacheck" % "2.0.0"
+"com.permutive" %% "common-types-gcp-scalacheck" % "3.0.0"
 ```
 
 #### Usage
@@ -279,6 +279,6 @@ It will bring `Arbitrary` instances for the available types into scope.
 
 ## Contributors to this project
 
-| <a href="https://github.com/alejandrohdezma"><img alt="alejandrohdezma" src="https://avatars.githubusercontent.com/u/9027541?v=4&s=120" width="120px" /></a> |
-| :--: |
-| <a href="https://github.com/alejandrohdezma"><sub><b>alejandrohdezma</b></sub></a> |
+| <a href="https://github.com/alejandrohdezma"><img alt="alejandrohdezma" src="https://avatars.githubusercontent.com/u/9027541?v=4&s=120" width="120px" /></a> | <a href="https://github.com/zAPFy"><img alt="zAPFy" src="https://avatars.githubusercontent.com/u/2915671?v=4&s=120" width="120px" /></a> |
+| :--: | :--: |
+| <a href="https://github.com/alejandrohdezma"><sub><b>alejandrohdezma</b></sub></a> | <a href="https://github.com/zAPFy"><sub><b>zAPFy</b></sub></a> |
