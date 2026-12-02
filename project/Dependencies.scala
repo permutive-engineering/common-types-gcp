@@ -1,19 +1,29 @@
 import sbt._
 import sbt.Keys._
 
+import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
+
 object Dependencies {
 
-  lazy val `common-types-gcp` = Seq(
-    "org.typelevel" %% "cats-core" % "2.13.0"
-  ) ++ Seq(
-    "org.typelevel" %% "munit-cats-effect"   % "2.1.0",
-    "org.http4s"    %% "http4s-dsl"          % "0.23.33",
-    "org.http4s"    %% "http4s-ember-server" % "0.23.33",
-    "org.slf4j"      % "slf4j-nop"           % "2.0.17"
+  lazy val `common-types-gcp` = Def.setting(
+    Seq(
+      "org.typelevel" %%% "cats-core" % "2.13.0"
+    ) ++ Seq(
+      "org.typelevel" %%% "munit-cats-effect" % "2.2.0"
+    ).map(_ % Test)
+  )
+
+  // Only needed by the JVM-only `ProjectId.unsafeFromGCP` test
+  lazy val `common-types-gcp-jvm` = Seq(
+    "org.http4s" %% "http4s-dsl"          % "0.23.37",
+    "org.http4s" %% "http4s-ember-server" % "0.23.37",
+    "org.slf4j"   % "slf4j-nop"           % "2.0.17"
   ).map(_ % Test)
 
-  lazy val `common-types-gcp-http4s` = Seq(
-    "org.http4s" %% "http4s-core" % "0.23.33"
+  lazy val `common-types-gcp-http4s` = Def.setting(
+    Seq(
+      "org.http4s" %%% "http4s-core" % "0.23.37"
+    )
   )
 
   lazy val `common-types-gcp-circe` = Seq(
