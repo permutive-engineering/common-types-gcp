@@ -55,9 +55,9 @@ class ProjectIdFromGCPSuite extends CatsEffectSuite {
   }
 
   fixture.test("ProjectId can be loaded from GCP") { _ =>
-    val result = ProjectId.unsafeFromGCP.value
-
-    assertEquals(result, Right(ProjectId("test-project")))
+    IO.blocking(ProjectId.unsafeFromGCP.value).map {
+      assertEquals(_, Right(ProjectId("test-project")))
+    }
   }
 
 }
