@@ -35,7 +35,7 @@ object Dependencies {
   )
 
   lazy val `common-types-gcp-tapir` = Seq(
-    "com.softwaremill.sttp.tapir" %% "tapir-core" % "1.13.33"
+    "com.softwaremill.sttp.tapir" %% "tapir-core" % "1.14.3"
   )
 
   lazy val `common-types-gcp-doobie` = Seq(
