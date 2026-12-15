@@ -39,7 +39,7 @@ object Dependencies {
   )
 
   lazy val `common-types-gcp-doobie` = Seq(
-    "org.tpolecat" %% "doobie-core" % "1.0.0-RC12"
+    "org.typelevel" %% "doobie-core" % "1.0.0-RC14"
   )
 
   lazy val `common-types-gcp-scalacheck` = Seq(
