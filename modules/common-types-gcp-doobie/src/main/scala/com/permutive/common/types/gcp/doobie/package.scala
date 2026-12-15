@@ -16,7 +16,7 @@
 
 package com.permutive.common.types.gcp
 
-import _root_.doobie.Meta
+import org.typelevel.doobie.Meta
 
 package object doobie {
 
