@@ -31,7 +31,7 @@ object Dependencies {
   )
 
   lazy val `common-types-gcp-pureconfig` = Seq(
-    "com.github.pureconfig" %% "pureconfig-core" % "0.17.11"
+    "com.github.pureconfig" %% "pureconfig-core" % "0.17.12"
   )
 
   lazy val `common-types-gcp-tapir` = Seq(
